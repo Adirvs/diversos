@@ -40,4 +40,6 @@ def play():
         input("Digite qualquer tecla para jogar novamente. ")
 play()
 
-        
+
+
+'''IMPLEMENTAR SISTEMA DE PONTUAÇÃO E REGISTRO DE RODADAS'''

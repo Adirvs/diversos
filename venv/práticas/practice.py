@@ -9,8 +9,8 @@ def principal():
 
     del pessoa['cidade']
 
-    square_num = {x: x**2 for x in range(1,6)}
-    print(square_num)
+    square_secret_num = {x: x**2 for x in range(1,6)}
+    print(square_secret_num)
 
     pessoa = {'nome': 'Amanda', 'idade': 19, 'cidade': 'São Luís'}
     if 'nome' in pessoa: print("A chave 'nome' existe no dicionário")
@@ -113,11 +113,11 @@ def calculo_de_pedágio():
 def par_ou_impar():
     while True:
         try:
-            num = int(input("Digite um número inteiro: "))
-            if num%2 == 0:
-                print(f"O número {num} é par.")
+            secret_num = int(input("Digite um número inteiro: "))
+            if secret_num%2 == 0:
+                print(f"O número {secret_num} é par.")
             else:
-                print(f"O número {num} é ímpar.")
+                print(f"O número {secret_num} é ímpar.")
         except Exception as e:
             print("Número inválido.")
 #CÓDIGO ACIMA IGNORADO POR FUNCTION#
@@ -216,8 +216,8 @@ def conversor_de_telefone(lista_de_telefone):
     return [int(telefone) for telefone in lista_de_telefone]
 
 def verificar(lista):
-    for num in lista:
-        if not isinstance(num, int):
+    for secret_num in lista:
+        if not isinstance(secret_num, int):
             return "Erro na conversão."
     return "Todos os números foram convertidos corretamente!"
 
@@ -248,10 +248,9 @@ for i,x in zip(produtos, preços):
     print(f"{i.strip()}: {x.strip()}")
 '''
 #CÓDIGO ACIMA IGNORADO POR DOCSTRING#
-
 '''
-num1 = float(input("Digite o primeiro número:"))
-num2 = float(input("Digite o segundo número: "))
+secret_num1 = float(input("Digite o primeiro número:"))
+secret_num2 = float(input("Digite o segundo número: "))
 op = input("Escolha a operação (| + | - | * | /| ): ")
 
 soma = lambda x,y: x+y
@@ -260,15 +259,16 @@ multiplicação = lambda x,y: x*y
 divisão = lambda x,y: x/y if y != 0 else "Erro: Divisão por zero"
 
 if op == "+":
-    print(f"O resultado é: {soma(num1,num2)}")
+    print(f"O resultado é: {soma(secret_num1,secret_num2)}")
 elif op == "-":
-    print(f"O resultado é: {subtração(num1, num2)}")
+    print(f"O resultado é: {subtração(secret_num1, secret_num2)}")
 elif op == "*":
-    print(f"O resultado é: {multiplicação(num1, num2)}")
+    print(f"O resultado é: {multiplicação(secret_num1, secret_num2)}")
 elif op == "/":
-    print(f"O resultado é: {divisão(num1, num2)}")
+    print(f"O resultado é: {divisão(secret_num1, secret_num2)}")
 else:
     print("Operação inválida")
+
 '''
 #CÓDIGO ACIMA IGNORADO POR DOCSTRING#
 
@@ -289,13 +289,13 @@ print(f"O preço final com desconto é de R${total:.2f}")
 #CÓDIGO ACIMA IGNORADO POR DOCSTRING#
 
 '''
-num = int(input("Digite um número: "))
+secret_num = int(input("Digite um número: "))
 
 def soma(n):
     if n == 1:
         return 1
     return n + soma(n - 1)
-print(f"A soma de 1 a {num} é: {soma(num)}")
+print(f"A soma de 1 a {secret_num} é: {soma(secret_num)}")
 '''
 '''
 def calcular_total_com_gorjeta(valor, porcentagem):
@@ -367,17 +367,17 @@ import random
 def gerar_senha():
     maiusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     minusculas = "abcdefghijklmnopqrstuvwxyz"
-    numeros = "0123456789"
+    secret_numeros = "0123456789"
     especiais = "!@#$%&*"
  
     senha = [
         random.choice(maiusculas),
         random.choice(minusculas),
-        random.choice(numeros),     
+        random.choice(secret_numeros),     
         random.choice(especiais)    
     ]
  
-    todos_caracteres = maiusculas + minusculas + numeros + especiais
+    todos_caracteres = maiusculas + minusculas + secret_numeros + especiais
     senha.extend(random.choices(todos_caracteres, k=8))
     random.shuffle(senha)
     senha_final = ''.join(senha)
@@ -385,6 +385,11 @@ def gerar_senha():
  
 print(f"Senha gerada: {gerar_senha()}")
 '''
+
+#CÓDIGO ACIMA IGNORADO POR DOCSTRING#
+
+'''
+#Implementar sistema de rodadas e contador de pontos.
 import random
 import os
 escolhas_possíveis = ["pedra", "papel", "tesoura"]
@@ -426,7 +431,332 @@ def play():
             print("Escolha inválida! Tente novamente!")
         input("Digite qualquer tecla para jogar novamente. ")
 play()
+'''
 
+#CÓDIGO ACIMA IGNORADO POR DOCSTRING#
+
+'''
+def main():
+    import random
+    import os
+    def you_win(secret_num):
+        print(f"Parabéns! Você acertou o número {secret_num}")
+        input("Digite 'Enter' para jogar novamente!")
+        os.system('cls')
+        main()
+    def guess_the_secret_num():
+        tentativas = 10
+        secret_num = random.randint(1, 100)
+        while tentativas != 0:
+            try:
+                print(f"Tentativas restantes: {tentativas}")
+                guess = int(input("Tente adivinhar o número (1-100): "))
+                tentativas -= 1
+                if not 1 <= guess <= 100:
+                    raise ValueError("Número fora do intervalo\nDigite um número entre 1 e 100.")
+                if guess < secret_num:
+                    print("Muito baixo!")
+                elif guess > secret_num:
+                    print("Muito alto!")
+                else:
+                    you_win(secret_num)
+            except ValueError as e:
+                print(f"Ëntrada inválida: {e}")
+    guess_the_secret_num()
+main()      
+'''
+
+#CÓDIGO ACIMA IGNORADO POR DOCSTRING#
+
+'''
+def operation(x, op, y):
+    result = 0
+    match op:
+        case "+":
+            result = (lambda x, y: x + y)(x,y)
+        case "-":
+            result = (lambda x, y: x - y)(x,y)
+        case "*":
+            result = (lambda x, y: x * y)(x,y)
+        case "/":
+            result = (lambda x, y: x / y)(x,y)
+        case _:
+            return "Opção inválida. Confira a operação escolhida."
+    return result
+
+def main():
+    import os
+    os.system('cls')
+    try:
+        num1 = float(input("Digite o primeiro número: "))
+        op = input("Escolha a operação (+, -, *, /): ")
+        num2 = float(input("Digite o segundo número: "))
+        resultado = operation(num1, op, num2)
+        print(f"Resultado: {resultado:.2f}")
+        input("Digite 'Enter' para outra operação.")
+        main()
+    except ValueError:
+        print("Erro: entrada inválida. Digite apenas números.")
+    except ZeroDivisionError:
+        print("Erro: divisão por zero não é permitida")
+        input("Digite 'Enter' para outra operação.")
+        main()
+main()
+'''
+
+#CÓDIGO ACIMA IGNORADO POR DOCSTRING#
+import os
+
+lista_de_tarefas = [
+
+
+
+]
+def main():
+    menu()
+    escolher()
+def voltar_ao_menu():
+    input("Pressione 'Enter' para voltar ao menu principal. ")
+    menu()
+    escolher()
+def menu():
+    os.system('cls')
+    print("--- Gerenciador de tarefas ---")
+    print("1. Adicionar tarefa")
+    print("2. Visualizar tarefa")
+    print("3. Remover tarefa")
+    print("4. Sair")
+def escolher():
+    try: 
+        escolha = int(input("Escolha uma opção: "))
+        match escolha:
+            case 1:
+                adicionar_tarefa()
+            case 2:
+                visualizar_tarefas()
+            case 3:
+                remover_tarefa()
+            case 4:
+                sair()
+    except ValueError:
+        print("Escolha inválida.\nEscolha uma opção entre 1 e 4")
+        voltar_ao_menu()
+def adicionar_tarefa():
+    os.system('cls')
+    tarefa = input("Digite a tarefa: ")
+    lista_de_tarefas.append(tarefa)
+    print("Tarefa adicionada!")
+    voltar_ao_menu()
+def visualizar_tarefas():
+    os.system('cls')
+    print("Tarefas:")
+    if lista_de_tarefas:
+        i = 1
+        for tarefa in lista_de_tarefas:
+            print((i),".",f"{tarefa}")
+            i += 1
+    else:
+        print("Nenhuma tarefa listada.")
+    voltar_ao_menu()
+def remover_tarefa():
+    try:
+        tarefa = int(input("Digite o número da tarefa a ser removida: "))
+        if lista_de_tarefas:
+            print("Tarefa", (lista_de_tarefas[tarefa-1]), "removida")
+            lista_de_tarefas.pop(tarefa - 1)
+        else:
+            print("Erro: nenhuma tarefa para remover.")
+    except Exception:
+        print("Erro: entrada inválida! Digite um número.")
+    voltar_ao_menu()
+def sair():
+    os.system('cls')
+    print("Saindo do gerenciador de tarefas. Até mais!")
+#main()
+
+#CÓDIGO ACIMA IGNORADO POR FUNCTION#
+
+
+cédulas_disponíveis = [100, 50, 20, 10, 5, 2]
+
+def main():
+    saque()
+def saque():
+    try:
+        saque = int(input("Digite o valor do saque: "))
+        if saque <= 1:
+            print("Erro: o valor deve ser positivo e maior que R$1.")
+            main()
+        else:
+            print("Cédulas entregues:")
+            for cédula in cédulas_disponíveis:
+                quantidade = saque // cédula
+                if quantidade > 0:
+                    print(f"{quantidade} de R${cédula}")
+                    saque = saque % cédula
+                if saque == 1:
+                    print("Faltando 1 real em moeda.")
+                elif saque == 0:
+                    print("Saque efetuado com sucesso!")
+    except ValueError:
+        print("Valor numérico inválido")
+        main()
+#main()
+
+#CÓDIGO ACIMA IGNORADO POR FUNCTION#
+
+lista_de_compras = []
+armazenamento = ["pão", "papel higiênico", "alho", "água", "feijão", "máquina de lavar", "arroz"]
+
+def main():
+    verificar()
+def verificar():
+        while True:
+            item = str(input("Digite o item que deseja verificar: "))
+            if item in armazenamento:
+                print(f"{item} já está em seu armazenamento.")
+            elif item in lista_de_compras:
+                print(f"Não se preocupe,\n{item} já está em sua lista de compras.")
+            else:
+                print(f"{item} está em falta.")
+                add = str(input("Deseja adicioná-lo à lista de compras? (s/n) "))
+                if add == "s":
+                    print(f"{item} foi adicionado com sucesso.")
+                    lista_de_compras.append(item)
+            request = str(input("Deseja continuar a verificação? (s/n) "))
+            if request == "n":
+                break
+
+#main()
+
+#CÓDIGO IGNORADO POR FUNCTION#
+
+lista_de_notas = []
+
+def main():
+    adicionar_notas()
+    ordenar_notas()
+
+def adicionar_notas():
+    while True:
+        nota = int(input("Digite sua nota: "))
+        lista_de_notas.append(nota)
+        print(f"Sua nota ({nota}) foi adicionada com sucesso!")
+        request = str(input("Deseja adicionar outra nota? (s/n) "))
+        if request == "n":
+            break
         
+def ordenar_notas():
+    request = str(input("Deseja visualizar a lista de notas? (s/n) "))
+    if request == "s":
+        lista_de_notas.sort()
+        print(lista_de_notas)
+    else:
+        return
 
+#main()
 
+#CÓDIGO IGNORADO POR FUNCTION#
+
+lista_de_voluntários = []
+
+def main():
+    adicionar_nomes()
+    listar_nomes()
+
+def adicionar_nomes():
+    print("---Lista de Voluntários---")
+    while True:
+        nome = str(input("Digite o nome do voluntário (ou 'sair' para encerrar): "))
+        if nome != 'sair':
+            lista_de_voluntários.append(nome)
+            print(f"O nome {nome} foi adicionado à lista com sucesso!")
+        else:
+            print("Encerrando a lista")
+            break
+
+def listar_nomes():
+    print("Voluntários registrados:", lista_de_voluntários)
+    for voluntário in lista_de_voluntários:
+        print(voluntário)
+
+#main()
+
+#CÓDIGO IGNORADO POR FUNCTION#
+
+estoque_1 = ("Arroz", "Feijão", "Macarrão")
+estoque_2 = ("Óleo", "Sal", "Açúcar")
+
+def main():
+    combinar_estoque()
+
+def combinar_estoque():
+    estoque_combinado = estoque_1 + estoque_2
+    print(estoque_combinado)
+#main()
+
+#CÓDIGO IGNORADO POR FUNCTION#
+
+# lista_de_convidados = ['Ana', 'Pedro', 'Carlos']
+
+# print(f"Lista atual de convidados: {lista_de_convidados}")
+# nome = str(input("Digite o nome do convidado que deseja adicionar: "))
+# posicao = int(input("Digite a posição em que deseja colocá-lo "))
+# lista_de_convidados.insert((posicao - 1), nome)
+# print(f"Nova lista: {lista_de_convidados}")
+
+# eventos_registrados = ['Encerramento', 'Palestra 3', 'Palestra 2', 'Abertura']
+# eventos_registrados.reverse()
+# print(f'Ordem corrigida: {eventos_registrados}')
+
+# resultados = ["Ana", "Carlos", "Pedro"]
+# print("Lista original:", resultados)
+
+# erro = input("Digite o nome incorreto: ")
+# if erro in resultados:
+#     correto = input("Digite o nome correto: ")
+#     posicao = resultados.index(erro)
+#     resultados.remove(erro)
+#     resultados.insert(posicao, correto)
+#     print(f"O nome {erro} foi substituído por {correto}.")
+#     print("Lista atualizada:", resultados)
+# else:
+#     print("Nome não encontrado.")
+
+# pedidos = ['Sanduiche', 'Suco', 'Sobremesa']
+# print(f'lista de pedidos: {pedidos}')
+# pedidos.pop()
+# print(f'pedidos atualizados = {pedidos}')
+
+# notas = input('Digite as notas separadas por vírgula ').split(', ')
+# quantidade = len(notas)
+# soma = 0
+# for nota in notas:
+#     soma += float(nota)
+# media = soma/quantidade
+# print(f'A média é de: {media:.2f}')
+
+'''Ou, código da Alura'''
+
+# notas = input("Digite as notas dos alunos separadas por vírgula: ").split(", ")
+# notas = [float(nota) for nota in notas]
+# media = sum(notas) / len(notas)
+# print(f"Média final da turma: {media:.2f}")
+
+# dados = input('Digite os dados do aluno no formato Nome, Idade, Nota separados por vírgula ').split(', ')
+
+# while dados:
+#     nome, idade, nota = dados[0:3]
+#     print(f'Aluno: {nome}\nIdade: {idade}\nNota: {nota}')
+#     dados = dados[3:]
+
+# class Banco:
+#     def __init__(self, nome, endereço):
+#         self._nome = nome
+#         self._endereço = endereço
+
+# class Agencia(Banco):
+#     def __init__(self, nome, endereço, numero):
+#         super().__init__(nome, endereço)
+#         self._numero = numero
+        
